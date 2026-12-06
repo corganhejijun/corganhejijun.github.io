@@ -80,6 +80,101 @@
       <div class="outer">
         <section id="main">
   
+    <article id="post-gsframe-monitoring-platform" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/06/gsframe-monitoring-platform/" class="article-date">
+  <time class="dt-published" datetime="2026-12-06T10:04:49.702Z" itemprop="datePublished">2026-12-06</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/06/gsframe-monitoring-platform/">gsFrame：可视化组装的综合监测平台</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="gsFrame：可视化组装的综合监测平台"><a href="#gsFrame：可视化组装的综合监测平台" class="headerlink" title="gsFrame：可视化组装的综合监测平台"></a>gsFrame：可视化组装的综合监测平台</h1><p>面对设备和监测点越来越多的场景，信息往往分散在不同页面和系统里。<strong>gsFrame</strong> 尝试把设备导航、监测画面和数据展示整合到一个可配置的平台中，让管理者可以按设备组织内容，并根据实际需要组合监测界面。</p>
+<p>项目界面中使用的名称是“智能信息化综合监测平台”。从代码结构来看，gsFrame 是一个以 Vue 前端和 Node.js 服务端组成的监测平台原型，重点放在监测页面的配置与数据呈现。</p>
+<h2 id="项目能做什么"><a href="#项目能做什么" class="headerlink" title="项目能做什么"></a>项目能做什么</h2><h3 id="按设备组织监测内容"><a href="#按设备组织监测内容" class="headerlink" title="按设备组织监测内容"></a>按设备组织监测内容</h3><p>平台提供设备树导航。用户可以从设备层级进入对应页面，也可以在管理界面维护设备与页面配置，让不同设备关联自己的监测画面。</p>
+<h3 id="组合和调整监测画面"><a href="#组合和调整监测画面" class="headerlink" title="组合和调整监测画面"></a>组合和调整监测画面</h3><p>监测页面由可配置的画面（Frame）和窗口（Window）组成。管理功能支持设置画面的尺寸、所属关系、背景颜色和背景图片；在窗口编辑界面中，可以拖动、调整窗口大小并保存布局。</p>
+<p>这种方式适合需要按设备或业务区域编排仪表、状态和其他监测内容的场景，也便于后续调整页面布局，而不必为每种布局单独编写页面。</p>
+<h3 id="查看实时与历史数据"><a href="#查看实时与历史数据" class="headerlink" title="查看实时与历史数据"></a>查看实时与历史数据</h3><p>平台可以连接单独配置的数据服务，并从中读取监测数据。实时画面会周期性请求数据服务，更新对应窗口的数值或状态；历史数据组件则支持选择时间范围，并以折线图展示查询结果。</p>
+<h3 id="集中管理平台资源"><a href="#集中管理平台资源" class="headerlink" title="集中管理平台资源"></a>集中管理平台资源</h3><p>管理端包含用户、设备、监测画面、视频监控点和数据源等配置入口。用户登录后可以进入对应页面；部分管理功能根据用户权限显示。</p>
+<h2 id="技术实现"><a href="#技术实现" class="headerlink" title="技术实现"></a>技术实现</h2><table>
+<thead>
+<tr>
+<th>层次</th>
+<th>使用技术</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>前端</td>
+<td>Vue 2、Vue Router、Vuex</td>
+</tr>
+<tr>
+<td>UI 与图表</td>
+<td>BootstrapVue、Element UI、ECharts</td>
+</tr>
+<tr>
+<td>交互与布局</td>
+<td>Scene.js、Moveable</td>
+</tr>
+<tr>
+<td>服务端</td>
+<td>Node.js、Express</td>
+</tr>
+<tr>
+<td>数据存储</td>
+<td>SQLite</td>
+</tr>
+<tr>
+<td>接口调用</td>
+<td>Axios、REST 风格 HTTP 接口</td>
+</tr>
+</tbody></table>
+<p>前端以单页应用组织页面，通过 Express 接口读取和保存配置；监测实时值和历史曲线则由平台连接外部数据服务获取。视频管理部分提供了平台参数和监控点列表的配置入口。</p>
+<h2 id="适用场景"><a href="#适用场景" class="headerlink" title="适用场景"></a>适用场景</h2><p>gsFrame 的设计适合用作工业设备、场站或业务系统监测界面的原型与定制化基础，尤其是以下需求：</p>
+<ul>
+<li>通过设备层级切换不同监测页面；</li>
+<li>按业务需要调整页面布局和监测窗口；</li>
+<li>在同一界面查看实时状态与历史趋势；</li>
+<li>集中维护用户、设备、数据源及视频监控点配置。</li>
+</ul>
+<p>具体项目落地时，仍需根据现场设备协议、数据格式、权限模型和部署环境进行适配。</p>
+<h2 id="项目结构"><a href="#项目结构" class="headerlink" title="项目结构"></a>项目结构</h2><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">gsframe/</span><br><span class="line">├── DataServer/              # 数据服务相关目录</span><br><span class="line">├── WebServer/</span><br><span class="line">│   └── gsframe/</span><br><span class="line">│       ├── client/           # Vue 前端</span><br><span class="line">│       ├── server/           # Express API 与 SQLite 访问代码</span><br><span class="line">│       ├── build/            # webpack 构建配置</span><br><span class="line">│       └── package.json</span><br><span class="line">├── README.md</span><br><span class="line">└── RunServers.bat</span><br></pre></td></tr></table></figure>
+
+<h2 id="当前状态与运行说明"><a href="#当前状态与运行说明" class="headerlink" title="当前状态与运行说明"></a>当前状态与运行说明</h2><p>仓库包含前端、Express API 和数据服务连接配置，但目前没有提供完整的数据库初始化流程或可直接使用的数据服务实现。因此，运行项目还需要准备符合代码预期的 SQLite 数据表和数据，并配置可访问的实时&#x2F;历史数据服务。视频相关功能也需要接入相应的视频平台。</p>
+<p>前端开发脚本位于 <code>WebServer/gsframe/package.json</code>：安装依赖后可以使用 <code>npm run dev</code> 启动开发服务器；开发配置将 <code>/api</code> 请求代理到本机 <code>3000</code> 端口，Express 服务需要另行启动。项目使用的依赖和构建工具版本较早，建议先在目标 Node.js 环境中验证兼容性，再用于实际部署。</p>
+<blockquote>
+<p><strong>项目定位：</strong> 一个可扩展的监测平台原型与代码基础，而非开箱即用的生产部署包。发布或部署前，请按实际环境补全初始化、数据接入和安全配置。</p>
+</blockquote>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://corgan.cc/2026/12/06/gsframe-monitoring-platform/" data-id="cmxbodpan0000h0w8628jbhxn" data-title="gsFrame：可视化组装的综合监测平台" class="article-share-link">分享</a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Node-js/" rel="tag">Node.js</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Vue/" rel="tag">Vue</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E5%8F%AF%E8%A7%86%E5%8C%96/" rel="tag">可视化</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%9B%91%E6%B5%8B%E5%B9%B3%E5%8F%B0/" rel="tag">监测平台</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
     <article id="post-hello-world" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
     <a href="/2026/12/06/hello-world/" class="article-date">
@@ -141,9 +236,23 @@
 
   
     
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/Node-js/" rel="tag">Node.js</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Vue/" rel="tag">Vue</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%8F%AF%E8%A7%86%E5%8C%96/" rel="tag">可视化</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E7%9B%91%E6%B5%8B%E5%B9%B3%E5%8F%B0/" rel="tag">监测平台</a></li></ul>
+    </div>
+  </div>
+
 
   
     
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签云</h3>
+    <div class="widget tagcloud">
+      <a href="/tags/Node-js/" style="font-size: 10px;">Node.js</a> <a href="/tags/Vue/" style="font-size: 10px;">Vue</a> <a href="/tags/%E5%8F%AF%E8%A7%86%E5%8C%96/" style="font-size: 10px;">可视化</a> <a href="/tags/%E7%9B%91%E6%B5%8B%E5%B9%B3%E5%8F%B0/" style="font-size: 10px;">监测平台</a>
+    </div>
+  </div>
+
   
     
   <div class="widget-wrap">
@@ -160,6 +269,10 @@
     <h3 class="widget-title">最新文章</h3>
     <div class="widget">
       <ul>
+        
+          <li>
+            <a href="/2026/12/06/gsframe-monitoring-platform/">gsFrame：可视化组装的综合监测平台</a>
+          </li>
         
           <li>
             <a href="/2026/12/06/hello-world/">Hello World</a>
