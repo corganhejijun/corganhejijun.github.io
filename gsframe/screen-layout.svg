@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <rect width="1920" height="1080" fill="#edf1f5"/>
+  <rect width="1920" height="68" fill="#172f48"/>
+  <circle cx="38" cy="34" r="15" fill="#47c8a4"/><text x="68" y="43" fill="#fff" font-family="Microsoft YaHei,sans-serif" font-size="21" font-weight="700">智能信息化综合监测平台</text>
+  <text x="1570" y="42" fill="#d0dce7" font-family="Microsoft YaHei,sans-serif" font-size="14">监测画面管理　　管理员</text>
+  <rect x="0" y="68" width="1920" height="1012" fill="#f7f9fb"/>
+  <rect x="0" y="68" width="788" height="1012" fill="#fff"/>
+  <text x="32" y="116" fill="#2d4356" font-family="Microsoft YaHei,sans-serif" font-size="23" font-weight="700">窑尾监测 · 窗口配置</text>
+  <text x="32" y="146" fill="#82909d" font-family="Microsoft YaHei,sans-serif" font-size="13">选择窗口并编辑显示方式，右侧同步预览</text>
+  <rect x="30" y="169" width="728" height="287" rx="5" fill="#fff" stroke="#d6e0e8"/>
+  <text x="54" y="202" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="14" font-weight="700">窗口属性</text>
+  <text x="54" y="247" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="13">坐标 X</text><rect x="126" y="222" width="160" height="38" rx="3" fill="#fff" stroke="#cbd6df"/><text x="142" y="247" fill="#334b60" font-family="Microsoft YaHei,sans-serif" font-size="13">420</text>
+  <text x="315" y="247" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="13">坐标 Y</text><rect x="385" y="222" width="160" height="38" rx="3" fill="#fff" stroke="#cbd6df"/><text x="401" y="247" fill="#334b60" font-family="Microsoft YaHei,sans-serif" font-size="13">180</text>
+  <text x="574" y="247" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="13">宽度</text><rect x="632" y="222" width="100" height="38" rx="3" fill="#fff" stroke="#cbd6df"/><text x="648" y="247" fill="#334b60" font-family="Microsoft YaHei,sans-serif" font-size="13">220</text>
+  <text x="54" y="299" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="13">高度</text><rect x="126" y="274" width="160" height="38" rx="3" fill="#fff" stroke="#cbd6df"/><text x="142" y="299" fill="#334b60" font-family="Microsoft YaHei,sans-serif" font-size="13">64</text>
+  <text x="315" y="299" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="13">窗口类型</text><rect x="405" y="274" width="327" height="38" rx="3" fill="#fff" stroke="#cbd6df"/><text x="421" y="299" fill="#334b60" font-family="Microsoft YaHei,sans-serif" font-size="13">数值类型　⌄</text>
+  <text x="54" y="351" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="13">描述</text><rect x="126" y="326" width="606" height="38" rx="3" fill="#fff" stroke="#cbd6df"/><text x="142" y="351" fill="#334b60" font-family="Microsoft YaHei,sans-serif" font-size="13">窑尾温度</text>
+  <text x="54" y="403" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="13">数据点参数</text><rect x="151" y="378" width="440" height="38" rx="3" fill="#f5f7f9" stroke="#d8e0e6"/><text x="167" y="403" fill="#778999" font-family="Microsoft YaHei,sans-serif" font-size="12">设备编号 · 数据编码 · 单位 · 报警阈值</text>
+  <rect x="605" y="378" width="127" height="38" rx="4" fill="#2589bf"/><text x="637" y="403" fill="#fff" font-family="Microsoft YaHei,sans-serif" font-size="13">编辑参数</text>
+  <rect x="30" y="478" width="728" height="538" rx="5" fill="#fff" stroke="#d6e0e8"/>
+  <text x="54" y="515" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="14" font-weight="700">窗口列表</text>
+  <rect x="54" y="536" width="680" height="44" fill="#f1f5f8"/>
+  <text x="72" y="564" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12" font-weight="700">#</text><text x="135" y="564" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12" font-weight="700">位置</text><text x="270" y="564" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12" font-weight="700">类型</text><text x="430" y="564" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12" font-weight="700">窗口名称</text><text x="648" y="564" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12" font-weight="700">尺寸</text>
+  <rect x="54" y="580" width="680" height="54" fill="#eaf5fa"/><text x="72" y="613" fill="#40596c" font-family="Microsoft YaHei,sans-serif" font-size="12">01</text><text x="135" y="613" fill="#40596c" font-family="Microsoft YaHei,sans-serif" font-size="12">420, 180</text><text x="270" y="613" fill="#40596c" font-family="Microsoft YaHei,sans-serif" font-size="12">数值</text><text x="430" y="613" fill="#40596c" font-family="Microsoft YaHei,sans-serif" font-size="12">窑尾温度</text><text x="648" y="613" fill="#40596c" font-family="Microsoft YaHei,sans-serif" font-size="12">220 × 64</text>
+  <path d="M54 634h680M54 688h680M54 742h680M54 796h680M54 850h680M54 904h680M54 958h680" stroke="#e4eaef"/>
+  <text x="72" y="667" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">02</text><text x="135" y="667" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">420, 275</text><text x="270" y="667" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">状态指示</text><text x="430" y="667" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">主机运行状态</text><text x="648" y="667" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">220 × 64</text>
+  <text x="72" y="721" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">03</text><text x="135" y="721" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">710, 180</text><text x="270" y="721" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">柱状图</text><text x="430" y="721" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">入口压力</text><text x="648" y="721" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">180 × 160</text>
+  <text x="72" y="775" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">04</text><text x="135" y="775" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">710, 380</text><text x="270" y="775" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">视频</text><text x="430" y="775" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">窑尾摄像头</text><text x="648" y="775" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">360 × 220</text>
+  <text x="72" y="829" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">05</text><text x="135" y="829" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">420, 370</text><text x="270" y="829" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">报警文本</text><text x="430" y="829" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">压力偏高提示</text><text x="648" y="829" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">240 × 56</text>
+  <text x="72" y="883" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">06</text><text x="135" y="883" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">420, 455</text><text x="270" y="883" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">按钮</text><text x="430" y="883" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">查看趋势</text><text x="648" y="883" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="12">120 × 42</text>
+  <rect x="788" y="68" width="1132" height="1012" fill="#f1f4f6"/>
+  <text x="830" y="118" fill="#30495d" font-family="Microsoft YaHei,sans-serif" font-size="20" font-weight="700">画面预览</text>
+  <text x="830" y="145" fill="#8997a3" font-family="Microsoft YaHei,sans-serif" font-size="12">拖动窗口调整位置 · 拉动边框调整尺寸</text>
+  <rect x="830" y="173" width="1040" height="670" fill="#dfe8e8" stroke="#344b5c" stroke-width="2"/>
+  <text x="857" y="211" fill="#395066" font-family="Microsoft YaHei,sans-serif" font-size="18" font-weight="700">窑尾监测</text>
+  <rect x="865" y="253" width="270" height="76" rx="4" fill="#fff" stroke="#2196c4" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="886" y="281" fill="#708293" font-family="Microsoft YaHei,sans-serif" font-size="13">窑尾温度</text><text x="886" y="313" fill="#25495e" font-family="Microsoft YaHei,sans-serif" font-size="24" font-weight="700">326.8 °C</text>
+  <rect x="865" y="366" width="270" height="68" rx="4" fill="#eaf5ed" stroke="#82b895"/><circle cx="892" cy="400" r="9" fill="#37ae71"/><text x="914" y="406" fill="#387255" font-family="Microsoft YaHei,sans-serif" font-size="15">主机运行正常</text>
+  <rect x="1180" y="253" width="210" height="181" rx="4" fill="#fff" stroke="#cfd9dd"/>
+  <text x="1200" y="282" fill="#708293" font-family="Microsoft YaHei,sans-serif" font-size="13">入口压力</text><path d="M1210 401v-64h24v64m17 0v-99h24v99m17 0v-126h24v126m17 0v-83h24v83" fill="#5bb5a0"/>
+  <rect x="1437" y="253" width="355" height="227" rx="4" fill="#243b4d"/>
+  <path d="M1454 410h320M1454 372h320M1454 334h320M1454 296h320" stroke="#466174" stroke-width="1"/>
+  <path d="M1465 407 1510 387 1558 391 1601 339 1640 354 1680 301 1724 318 1760 276" fill="none" stroke="#56d7b6" stroke-width="4"/>
+  <text x="1454" y="455" fill="#d3e2e8" font-family="Microsoft YaHei,sans-serif" font-size="12">历史趋势窗口</text>
+  <rect x="865" y="477" width="450" height="158" rx="4" fill="#fff" stroke="#cfd9dd"/>
+  <text x="887" y="508" fill="#627789" font-family="Microsoft YaHei,sans-serif" font-size="14">当前告警</text>
+  <rect x="887" y="526" width="405" height="43" rx="3" fill="#fff4e3"/><circle cx="905" cy="547" r="5" fill="#e8a747"/><text x="921" y="552" fill="#785f3c" font-family="Microsoft YaHei,sans-serif" font-size="12">入口压力波动　·　待确认</text>
+  <rect x="887" y="578" width="405" height="43" rx="3" fill="#eef6f2"/><circle cx="905" cy="599" r="5" fill="#43ae7a"/><text x="921" y="604" fill="#547460" font-family="Microsoft YaHei,sans-serif" font-size="12">给料系统　·　运行中</text>
+  <rect x="1352" y="515" width="440" height="242" rx="4" fill="#c5d5d4" stroke="#b3c5c6"/>
+  <path d="M1377 703h386M1400 685l45-30 47 7 44-58 51 24 48-39 47 18 42-53 53 24" fill="none" stroke="#498c7c" stroke-width="5"/>
+  <circle cx="1540" cy="604" r="8" fill="#dd9c3d"/><circle cx="1709" cy="579" r="8" fill="#37a578"/>
+  <text x="1377" y="739" fill="#56706c" font-family="Microsoft YaHei,sans-serif" font-size="12">设备状态示意图</text>
+  <rect x="1729" y="811" width="120" height="42" rx="5" fill="#238b5b"/><text x="1765" y="838" fill="#fff" font-family="Microsoft YaHei,sans-serif" font-size="15" font-weight="700">保存布局</text>
+  <text x="830" y="893" fill="#8b98a2" font-family="Microsoft YaHei,sans-serif" font-size="12">所见窗口类型和排列均为示意，实际内容由管理员配置。</text>
+</svg>

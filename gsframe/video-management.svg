@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#eff3f6"/>
+  <rect width="1600" height="62" fill="#172f48"/>
+  <text x="42" y="40" fill="#fff" font-family="Microsoft YaHei,sans-serif" font-size="20" font-weight="700">智能信息化综合监测平台</text>
+  <text x="1350" y="39" fill="#d0dce6" font-family="Microsoft YaHei,sans-serif" font-size="14">视频管理　　管理员</text>
+  <text x="55" y="113" fill="#2d4356" font-family="Microsoft YaHei,sans-serif" font-size="23" font-weight="700">视频监控设置</text>
+  <text x="55" y="141" fill="#84929f" font-family="Microsoft YaHei,sans-serif" font-size="13">维护视频平台连接信息和监控点列表</text>
+  <rect x="55" y="170" width="1490" height="272" rx="6" fill="#fff" stroke="#d9e1e8"/>
+  <text x="84" y="208" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="14" font-weight="700">平台连接</text>
+  <text x="84" y="257" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="13">平台 IP</text><rect x="166" y="230" width="340" height="40" rx="4" fill="#fff" stroke="#cbd6df"/><text x="183" y="256" fill="#40596c" font-family="Microsoft YaHei,sans-serif" font-size="13">192.168.10.25</text>
+  <text x="553" y="257" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="13">端口</text><rect x="608" y="230" width="190" height="40" rx="4" fill="#fff" stroke="#cbd6df"/><text x="626" y="256" fill="#40596c" font-family="Microsoft YaHei,sans-serif" font-size="13">8080</text>
+  <text x="84" y="321" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="13">APP Key</text><rect x="166" y="294" width="632" height="40" rx="4" fill="#fff" stroke="#cbd6df"/><text x="183" y="320" fill="#82909b" font-family="Microsoft YaHei,sans-serif" font-size="13">••••••••••••••••</text>
+  <text x="845" y="321" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="13">Secret</text><rect x="914" y="294" width="583" height="40" rx="4" fill="#fff" stroke="#cbd6df"/><text x="931" y="320" fill="#82909b" font-family="Microsoft YaHei,sans-serif" font-size="13">••••••••••••••••</text>
+  <text x="84" y="385" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="13">截图目录</text><rect x="166" y="358" width="632" height="40" rx="4" fill="#fff" stroke="#cbd6df"/><text x="183" y="384" fill="#40596c" font-family="Microsoft YaHei,sans-serif" font-size="13">D:\monitor\snapshot</text>
+  <text x="845" y="385" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="13">录像目录</text><rect x="936" y="358" width="561" height="40" rx="4" fill="#fff" stroke="#cbd6df"/><text x="953" y="384" fill="#40596c" font-family="Microsoft YaHei,sans-serif" font-size="13">D:\monitor\record</text>
+  <rect x="1360" y="403" width="137" height="30" rx="4" fill="#2e9b60"/><text x="1397" y="423" fill="#fff" font-family="Microsoft YaHei,sans-serif" font-size="12">保存设置</text>
+  <rect x="55" y="469" width="1490" height="354" rx="6" fill="#fff" stroke="#d9e1e8"/>
+  <text x="84" y="510" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="15" font-weight="700">监控点列表</text>
+  <text x="84" y="538" fill="#8795a1" font-family="Microsoft YaHei,sans-serif" font-size="12">为画面中的视频窗口选择对应监控点</text>
+  <rect x="84" y="560" width="1432" height="47" fill="#f1f5f8"/>
+  <text x="112" y="590" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="13" font-weight="700">#</text><text x="210" y="590" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="13" font-weight="700">监控点名称</text><text x="568" y="590" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="13" font-weight="700">监控点编号</text><text x="938" y="590" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="13" font-weight="700">所属平台</text><text x="1321" y="590" fill="#526779" font-family="Microsoft YaHei,sans-serif" font-size="13" font-weight="700">操作</text>
+  <path d="M84 607h1432M84 665h1432M84 723h1432M84 781h1432" stroke="#e7edf1"/>
+  <rect x="85" y="608" width="1430" height="56" fill="#eaf5fa"/>
+  <text x="112" y="643" fill="#40596c" font-family="Microsoft YaHei,sans-serif" font-size="13">01</text><text x="210" y="643" fill="#40596c" font-family="Microsoft YaHei,sans-serif" font-size="13">窑尾摄像头</text><text x="568" y="643" fill="#40596c" font-family="Microsoft YaHei,sans-serif" font-size="13">CAM-KW-01</text><text x="938" y="643" fill="#40596c" font-family="Microsoft YaHei,sans-serif" font-size="13">生产监控平台</text>
+  <text x="112" y="701" fill="#40596c" font-family="Microsoft YaHei,sans-serif" font-size="13">02</text><text x="210" y="701" fill="#40596c" font-family="Microsoft YaHei,sans-serif" font-size="13">原料库入口</text><text x="568" y="701" fill="#40596c" font-family="Microsoft YaHei,sans-serif" font-size="13">CAM-RM-02</text><text x="938" y="701" fill="#40596c" font-family="Microsoft YaHei,sans-serif" font-size="13">生产监控平台</text>
+  <text x="112" y="759" fill="#40596c" font-family="Microsoft YaHei,sans-serif" font-size="13">03</text><text x="210" y="759" fill="#40596c" font-family="Microsoft YaHei,sans-serif" font-size="13">成品库装车区</text><text x="568" y="759" fill="#40596c" font-family="Microsoft YaHei,sans-serif" font-size="13">CAM-FG-03</text><text x="938" y="759" fill="#40596c" font-family="Microsoft YaHei,sans-serif" font-size="13">生产监控平台</text>
+  <rect x="1320" y="625" width="82" height="29" rx="14" fill="#fff" stroke="#9cb1bf"/><text x="1342" y="645" fill="#557083" font-family="Microsoft YaHei,sans-serif" font-size="11">编辑</text>
+  <rect x="1412" y="625" width="82" height="29" rx="14" fill="#fff" stroke="#d5aaaa"/><text x="1434" y="645" fill="#b25555" font-family="Microsoft YaHei,sans-serif" font-size="11">删除</text>
+  <rect x="84" y="784" width="140" height="32" rx="4" fill="#2b91c3"/><text x="117" y="805" fill="#fff" font-family="Microsoft YaHei,sans-serif" font-size="12">＋ 添加监控点</text>
+  <text x="84" y="858" fill="#99a5ae" font-family="Microsoft YaHei,sans-serif" font-size="11">连接信息和监控点均为界面示例，请勿用于真实平台配置。</text>
+</svg>

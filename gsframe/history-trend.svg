@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#f1f4f7"/>
+  <rect width="1600" height="64" fill="#172f48"/>
+  <text x="42" y="41" fill="#fff" font-family="Microsoft YaHei,sans-serif" font-size="21" font-weight="700">智能信息化综合监测平台</text>
+  <text x="1360" y="40" fill="#d1dce6" font-family="Microsoft YaHei,sans-serif" font-size="14">窑尾监测　/　历史趋势</text>
+  <text x="55" y="118" fill="#2d4356" font-family="Microsoft YaHei,sans-serif" font-size="24" font-weight="700">窑尾温度 · 历史趋势</text>
+  <text x="55" y="147" fill="#84929f" font-family="Microsoft YaHei,sans-serif" font-size="13">选择查询范围，查看历史点位变化</text>
+  <rect x="55" y="183" width="1490" height="118" rx="6" fill="#fff" stroke="#d9e1e8"/>
+  <text x="84" y="222" fill="#617486" font-family="Microsoft YaHei,sans-serif" font-size="13">开始日期</text>
+  <rect x="84" y="237" width="235" height="42" rx="4" fill="#fff" stroke="#cbd6df"/><text x="103" y="264" fill="#334b60" font-family="Microsoft YaHei,sans-serif" font-size="14">2026-12-06</text>
+  <text x="343" y="222" fill="#617486" font-family="Microsoft YaHei,sans-serif" font-size="13">开始时间</text>
+  <rect x="343" y="237" width="145" height="42" rx="4" fill="#fff" stroke="#cbd6df"/><text x="364" y="264" fill="#334b60" font-family="Microsoft YaHei,sans-serif" font-size="14">08 : 00</text>
+  <text x="531" y="222" fill="#617486" font-family="Microsoft YaHei,sans-serif" font-size="13">结束日期</text>
+  <rect x="531" y="237" width="235" height="42" rx="4" fill="#fff" stroke="#cbd6df"/><text x="550" y="264" fill="#334b60" font-family="Microsoft YaHei,sans-serif" font-size="14">2026-12-06</text>
+  <text x="790" y="222" fill="#617486" font-family="Microsoft YaHei,sans-serif" font-size="13">结束时间</text>
+  <rect x="790" y="237" width="145" height="42" rx="4" fill="#fff" stroke="#cbd6df"/><text x="811" y="264" fill="#334b60" font-family="Microsoft YaHei,sans-serif" font-size="14">12 : 00</text>
+  <rect x="1323" y="237" width="152" height="42" rx="4" fill="#2489be"/><text x="1373" y="265" fill="#fff" font-family="Microsoft YaHei,sans-serif" font-size="15" font-weight="700">查询</text>
+  <rect x="55" y="326" width="1490" height="508" rx="6" fill="#fff" stroke="#d9e1e8"/>
+  <text x="88" y="369" fill="#334b60" font-family="Microsoft YaHei,sans-serif" font-size="17" font-weight="700">温度变化</text>
+  <text x="88" y="397" fill="#84929f" font-family="Microsoft YaHei,sans-serif" font-size="12">监测点：窑尾温度　　单位：°C</text>
+  <path d="M137 450h1337M137 523h1337M137 596h1337M137 669h1337M137 742h1337" stroke="#e9eef2"/>
+  <path d="M137 435v307M137 742h1337" stroke="#bac6cf"/>
+  <text x="92" y="455" fill="#8896a2" font-family="Microsoft YaHei,sans-serif" font-size="11">340</text><text x="92" y="528" fill="#8896a2" font-family="Microsoft YaHei,sans-serif" font-size="11">330</text><text x="92" y="601" fill="#8896a2" font-family="Microsoft YaHei,sans-serif" font-size="11">320</text><text x="92" y="674" fill="#8896a2" font-family="Microsoft YaHei,sans-serif" font-size="11">310</text><text x="92" y="747" fill="#8896a2" font-family="Microsoft YaHei,sans-serif" font-size="11">300</text>
+  <path d="M137 623 192 610 247 617 302 570 357 584 412 553 467 561 522 520 577 542 632 516 687 531 742 480 797 492 852 470 907 487 962 454 1017 474 1072 460 1127 495 1182 475 1237 497 1292 468 1347 486 1402 458 1457 471" fill="none" stroke="#208db7" stroke-width="4"/>
+  <path d="M137 623 192 610 247 617 302 570 357 584 412 553 467 561 522 520 577 542 632 516 687 531 742 480 797 492 852 470 907 487 962 454 1017 474 1072 460 1127 495 1182 475 1237 497 1292 468 1347 486 1402 458 1457 471 1457 742 137 742Z" fill="#78bfd51c"/>
+  <circle cx="962" cy="454" r="7" fill="#fff" stroke="#208db7" stroke-width="4"/>
+  <rect x="968" y="418" width="146" height="42" rx="4" fill="#243e52"/><text x="983" y="444" fill="#fff" font-family="Microsoft YaHei,sans-serif" font-size="12">10:30　333.6 °C</text>
+  <text x="137" y="778" fill="#8795a1" font-family="Microsoft YaHei,sans-serif" font-size="11">08:00</text><text x="463" y="778" fill="#8795a1" font-family="Microsoft YaHei,sans-serif" font-size="11">09:00</text><text x="796" y="778" fill="#8795a1" font-family="Microsoft YaHei,sans-serif" font-size="11">10:00</text><text x="1124" y="778" fill="#8795a1" font-family="Microsoft YaHei,sans-serif" font-size="11">11:00</text><text x="1430" y="778" fill="#8795a1" font-family="Microsoft YaHei,sans-serif" font-size="11">12:00</text>
+  <text x="88" y="812" fill="#a0abb4" font-family="Microsoft YaHei,sans-serif" font-size="11">曲线与采样结果由历史数据服务返回</text>
+</svg>
