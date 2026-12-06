@@ -1,196 +1,483 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  
-  
-  <title>归档: 2026 | Corgan&#39;s Blog</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="Corgan 的个人博客">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Corgan&#39;s Blog">
-<meta property="og:url" content="https://corgan.cc/archives/2026/index.html">
-<meta property="og:site_name" content="Corgan&#39;s Blog">
-<meta property="og:description" content="Corgan 的个人博客">
-<meta property="og:locale" content="zh_CN">
-<meta property="article:author" content="Corgan">
-<meta property="article:tag" content="Corgan">
-<meta property="article:tag" content="Blog">
-<meta property="article:tag" content="技术">
-<meta name="twitter:card" content="summary">
-  
-    <link rel="alternate" href="/atom.xml" title="Corgan's Blog" type="application/atom+xml">
-  
-  
-    <link rel="shortcut icon" href="/favicon.png">
-  
-  
-    
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/typeface-source-code-pro@0.0.71/index.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f1eb">
+  <meta name="description" content="Corgan 的个人作品集：三维切片工具、生产设备管理系统与 V2X 数据分析桌面应用。">
+  <title>Corgan — 软件与工程作品集</title>
+  <style>
+    :root {
+      --paper: #f2f1eb;
+      --ink: #1d211e;
+      --muted: #74786f;
+      --line: #d8d9d0;
+      --green: #b9df62;
+      --dark: #1d3028;
+      --orange: #df8d5a;
+      --sans: Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --serif: "Iowan Old Style", "Baskerville", "Songti SC", "Noto Serif CJK SC", serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
 
-  
-  
-<link rel="stylesheet" href="/css/style.css">
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 86% 8%, rgba(185, 223, 98, .12), transparent 22rem),
+        var(--paper);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1180px, calc(100% - 64px)); margin: 0 auto; }
 
-  
-    
-<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+    .topbar {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 780;
+      letter-spacing: -.04em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #bfc2b5;
+      border-radius: 50%;
+      font: 700 12px var(--mono);
+    }
+    .brand-mark::after {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 9px -7px 0 -2px #879179;
+      content: "";
+    }
+    .nav { display: flex; align-items: center; gap: 28px; }
+    .nav a {
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .nav a:hover { color: var(--ink); }
+    .nav .github {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 1px solid #c9cbc1;
+      border-radius: 999px;
+      color: var(--ink);
+    }
 
-  
+    .hero {
+      min-height: 410px;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      align-items: end;
+      gap: 40px;
+      padding: 76px 0 62px;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 22px;
+      color: #62685b;
+      font: 10px var(--mono);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      width: 28px;
+      height: 1px;
+      background: #98a083;
+      content: "";
+    }
+    h1 {
+      max-width: 780px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(54px, 7.4vw, 96px);
+      font-weight: 430;
+      letter-spacing: -.075em;
+      line-height: .96;
+    }
+    h1 em {
+      color: #71834f;
+      font-weight: 400;
+    }
+    .hero-aside {
+      padding-bottom: 5px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.85;
+    }
+    .hero-aside p { margin: 0 0 18px; }
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #596150;
+      font: 10px var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .availability::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #83a94a;
+      box-shadow: 0 0 0 4px rgba(131, 169, 74, .10);
+      content: "";
+    }
+
+    .projects { padding: 18px 0 88px; }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+    .section-head h2 { margin: 0; font-size: 13px; letter-spacing: -.02em; }
+    .section-head span {
+      color: var(--muted);
+      font: 10px var(--mono);
+      letter-spacing: .08em;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+    .project-card {
+      position: relative;
+      grid-column: span 4;
+      min-height: 510px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #f7f7f2;
+      text-decoration: none;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: #bdc1b2;
+      box-shadow: 0 20px 50px rgba(40, 48, 38, .09);
+    }
+    .project-card.featured {
+      grid-column: span 7;
+      min-height: 510px;
+    }
+    .project-card.compact {
+      grid-column: span 5;
+      min-height: 510px;
+    }
+    .project-card.wide {
+      grid-column: span 12;
+      min-height: 360px;
+      display: grid;
+      grid-template-columns: .78fr 1.22fr;
+    }
+
+    .card-head {
+      position: absolute;
+      z-index: 3;
+      inset: 22px 22px auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-index {
+      color: #69705f;
+      font: 10px var(--mono);
+      letter-spacing: .08em;
+    }
+    .card-arrow {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(43, 56, 47, .16);
+      border-radius: 50%;
+      background: rgba(247, 247, 242, .78);
+      font-size: 16px;
+      backdrop-filter: blur(8px);
+    }
+    .project-card:hover .card-arrow { background: var(--ink); color: #fff; }
+
+    .card-visual {
+      height: 285px;
+      overflow: hidden;
+      background: #e8ebe4;
+    }
+    .card-visual img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform .55s cubic-bezier(.2,.75,.25,1);
+    }
+    .project-card:hover .card-visual img { transform: scale(1.025); }
+    .project-card.wide .card-visual {
+      grid-column: 2;
+      grid-row: 1;
+      height: 360px;
+      order: 2;
+    }
+    .project-card.wide .card-body { grid-column: 1; grid-row: 1; }
+
+    .cad-visual {
+      position: relative;
+      height: 285px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(74, 84, 70, .055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74, 84, 70, .055) 1px, transparent 1px),
+        radial-gradient(circle at 55% 48%, #dfe6cb 0, #eff0e7 58%, #e7e9df 100%);
+      background-size: 22px 22px, 22px 22px, auto;
+    }
+    .cad-model {
+      position: relative;
+      width: 210px;
+      height: 130px;
+      transform: perspective(600px) rotateX(58deg) rotateZ(-32deg);
+      transform-style: preserve-3d;
+    }
+    .cad-model span {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(83, 103, 73, .38);
+      border-radius: 7px;
+      background: rgba(200, 216, 166, .28);
+      box-shadow: 0 3px 0 rgba(81, 98, 70, .16), 0 12px 24px rgba(81, 98, 70, .08);
+    }
+    .cad-model span:nth-child(2) { transform: translateZ(17px); }
+    .cad-model span:nth-child(3) { transform: translateZ(34px); }
+    .cad-model span:nth-child(4) { transform: translateZ(51px); background: rgba(181, 203, 137, .30); }
+    .cad-model::before,
+    .cad-model::after {
+      position: absolute;
+      z-index: 5;
+      width: 10px;
+      height: 10px;
+      border: 1px solid #718061;
+      border-radius: 50%;
+      content: "";
+    }
+    .cad-model::before { right: 28px; top: 34px; }
+    .cad-model::after { left: 46px; bottom: 25px; }
+
+    .card-body {
+      min-height: 225px;
+      display: flex;
+      flex-direction: column;
+      padding: 25px 24px 23px;
+    }
+    .card-category {
+      margin-bottom: 11px;
+      color: #69705f;
+      font: 9px var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .card-body h3 {
+      margin: 0 0 9px;
+      font-family: var(--serif);
+      font-size: 29px;
+      font-weight: 520;
+      letter-spacing: -.045em;
+    }
+    .card-body p {
+      max-width: 470px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.75;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 20px;
+    }
+    .tags span {
+      padding: 6px 9px;
+      border: 1px solid #dfe1d7;
+      border-radius: 999px;
+      color: #656c60;
+      background: rgba(255,255,255,.45);
+      font: 9px var(--mono);
+    }
+
+    .footer {
+      min-height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer-links { display: flex; gap: 24px; }
+    .footer a { text-decoration: none; }
+    .footer a:hover { color: var(--ink); }
+
+    @media (max-width: 900px) {
+      .wrap { width: min(100% - 40px, 1180px); }
+      .hero { grid-template-columns: 1fr; min-height: auto; padding: 58px 0 48px; }
+      .hero-aside { max-width: 520px; }
+      .project-card.featured,
+      .project-card.compact,
+      .project-card.wide { grid-column: span 12; }
+      .project-card.wide { grid-template-columns: 1fr; }
+      .project-card.wide .card-visual,
+      .project-card.wide .card-body { grid-column: 1; grid-row: auto; }
+      .project-card.wide .card-visual { order: 0; height: 285px; }
+      .project-card.wide .card-body { order: 1; }
+    }
+
+    @media (max-width: 620px) {
+      .wrap { width: calc(100% - 32px); }
+      .topbar { height: 70px; }
+      .nav a:not(.github) { display: none; }
+      .nav .github { padding: 9px 12px; }
+      .hero { padding: 46px 0 38px; }
+      h1 { font-size: clamp(48px, 15vw, 68px); }
+      .project-card.featured,
+      .project-card.compact,
+      .project-card.wide { min-height: 480px; }
+      .card-visual, .cad-visual { height: 265px; }
+      .project-card.wide .card-visual { height: 265px; }
+      .footer { align-items: flex-start; flex-direction: column; justify-content: center; gap: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .project-card, .project-card img, .card-arrow { transition: none; }
+    }
+  </style>
 <meta name="generator" content="Hexo 6.3.0"></head>
-
 <body>
-  <div id="container">
-    <div id="wrap">
-      <header id="header">
-  <div id="banner"></div>
-  <div id="header-outer" class="outer">
-    <div id="header-title" class="inner">
-      <h1 id="logo-wrap">
-        <a href="/" id="logo">Corgan&#39;s Blog</a>
-      </h1>
-      
-        <h2 id="subtitle-wrap">
-          <a href="/" id="subtitle">记录技术与生活</a>
-        </h2>
-      
-    </div>
-    <div id="header-inner" class="inner">
-      <nav id="main-nav">
-        <a id="main-nav-toggle" class="nav-icon"></a>
-        
-          <a class="main-nav-link" href="/">Home</a>
-        
-          <a class="main-nav-link" href="/archives">Archives</a>
-        
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="返回首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Corgan</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#projects">作品</a>
+        <a href="/archives/">博客</a>
+        <a class="github" href="https://github.com/corganhejijun" target="_blank" rel="noreferrer">GitHub ↗</a>
       </nav>
-      <nav id="sub-nav">
-        
-          <a id="nav-rss-link" class="nav-icon" href="/atom.xml" title="RSS 订阅"></a>
-        
-        <a id="nav-search-btn" class="nav-icon" title="搜索"></a>
-      </nav>
-      <div id="search-form-wrap">
-        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="搜索"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://corgan.cc"></form>
-      </div>
-    </div>
-  </div>
-</header>
-
-      <div class="outer">
-        <section id="main">
-  
-  
-    
-    
-      
-      
-      <section class="archives-wrap">
-        <div class="archive-year-wrap">
-          <a href="/archives/2026" class="archive-year">2026</a>
-        </div>
-        <div class="archives">
-    
-    <article class="archive-article archive-type-post">
-  <div class="archive-article-inner">
-    <header class="archive-article-header">
-      <a href="/2026/12/06/hello-world/" class="archive-article-date">
-  <time class="dt-published" datetime="2026-12-06T02:10:54.050Z" itemprop="datePublished">12月 6</time>
-</a>
-      
-  
-    <h1 itemprop="name">
-      <a class="archive-article-title" href="/2026/12/06/hello-world/">Hello World</a>
-    </h1>
-  
-
     </header>
-  </div>
-</article>
-  
-  
-    </div></section>
-  
 
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">Software / Engineering / Interface</p>
+          <h1 id="hero-title">构建有用的<br><em>数字工具。</em></h1>
+        </div>
+        <div class="hero-aside">
+          <p>专注桌面软件、工业信息系统与数据可视化，把复杂流程做得清楚、稳定、可用。</p>
+          <span class="availability">Selected works · 2026</span>
+        </div>
+      </section>
 
-</section>
-        
-          <aside id="sidebar">
-  
-    
+      <section class="projects" id="projects" aria-labelledby="projects-title">
+        <div class="section-head">
+          <h2 id="projects-title">精选项目</h2>
+          <span>01 — 03</span>
+        </div>
 
-  
-    
+        <div class="project-grid">
+          <a class="project-card featured" href="/gsframe/" aria-label="查看 GSFrame 项目">
+            <div class="card-head">
+              <span class="card-index">PROJECT 01</span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="card-visual">
+              <img src="/gsframe/02-production-overview.png" alt="生产设备管理系统界面" loading="eager">
+            </div>
+            <div class="card-body">
+              <div class="card-category">工业信息系统 · Web</div>
+              <h3>GSFrame</h3>
+              <p>生产与设备能源信息管理平台。统一呈现厂区、产线、能耗、设备台账与维护计划。</p>
+              <div class="tags" aria-label="技术标签">
+                <span>生产监测</span><span>能源统计</span><span>设备运维</span>
+              </div>
+            </div>
+          </a>
 
-  
-    
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">归档</h3>
-    <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">十二月 2026</a></li></ul>
-    </div>
-  </div>
+          <a class="project-card compact" href="/starcloud/" aria-label="查看 StarCloud 项目">
+            <div class="card-head">
+              <span class="card-index">PROJECT 02</span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="card-visual">
+              <img src="/starcloud/starcloud-ui.png" alt="StarCloud 桌面应用界面" loading="eager">
+            </div>
+            <div class="card-body">
+              <div class="card-category">V2X 数据工具 · Desktop</div>
+              <h3>StarCloud</h3>
+              <p>面向道路现场的 V2X 消息观测与日志分析桌面应用，支持地图联动与回放复盘。</p>
+              <div class="tags" aria-label="技术标签">
+                <span>Qt / C++</span><span>V2X</span><span>WebChannel</span>
+              </div>
+            </div>
+          </a>
 
+          <a class="project-card wide" href="/3dlt/" aria-label="查看 3DLT 项目">
+            <div class="card-head">
+              <span class="card-index">PROJECT 03</span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="cad-visual" aria-label="三维切片模型示意图">
+              <div class="cad-model" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-category">几何与切片工具 · Desktop</div>
+              <h3>3DLT</h3>
+              <p>Windows 三维实体查看、分层切片与轮廓重建工具。支持 STEP / STL 导入，以及 SLC / DXF 切片文件交换。</p>
+              <div class="tags" aria-label="技术标签">
+                <span>C# / WPF</span><span>Open CASCADE</span><span>Direct3D</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
 
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">最新文章</h3>
-    <div class="widget">
-      <ul>
-        
-          <li>
-            <a href="/2026/12/06/hello-world/">Hello World</a>
-          </li>
-        
-      </ul>
-    </div>
-  </div>
-
-  
-</aside>
-        
+    <footer class="footer">
+      <span>© 2026 Corgan</span>
+      <div class="footer-links">
+        <a href="/archives/">归档</a>
+        <a href="https://github.com/corganhejijun" target="_blank" rel="noreferrer">GitHub</a>
       </div>
-      <footer id="footer">
-  
-  <div class="outer">
-    <div id="footer-info" class="inner">
-      
-      &copy; 2026 Corgan<br>
-      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
-    </div>
-  </div>
-</footer>
-
-    </div>
-    <nav id="mobile-nav">
-  
-    <a href="/" class="mobile-nav-link">Home</a>
-  
-    <a href="/archives" class="mobile-nav-link">Archives</a>
-  
-</nav>
-    
-
-
-<script src="/js/jquery-3.4.1.min.js"></script>
-
-
-
-  
-<script src="/fancybox/jquery.fancybox.min.js"></script>
-
-
-
-
-<script src="/js/script.js"></script>
-
-
-
-
-
+    </footer>
   </div>
 </body>
 </html>
