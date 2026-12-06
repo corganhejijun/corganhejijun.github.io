@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <meta name="description" content="StarCloud 是一款基于 Qt 的 V2X 消息分析桌面应用，支持实时观测、地图可视化、日志回放与数据分析。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="StarCloud — 把 V2X 消息放回道路现场">
+  <meta property="og:description" content="一个面向 V2X 消息观测与日志分析的 Qt 桌面项目。">
+  <title>StarCloud — V2X 数据分析工具</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f6f2;
+      --ink: #172321;
+      --muted: #65726d;
+      --line: #dce2dc;
+      --green: #c9f36a;
+      --deep: #172b27;
+      --teal: #468b76;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 750;
+      letter-spacing: -.04em;
+    }
+
+    .brand-mark {
+      width: 25px;
+      height: 25px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--deep);
+      color: var(--green);
+    }
+
+    .brand-mark svg { width: 15px; height: 15px; }
+
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .topnav a { text-decoration: none; }
+    .topnav a:hover { color: var(--ink); }
+
+    .topnav .repo-link {
+      padding: 10px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr .92fr;
+      align-items: center;
+      gap: 55px;
+      padding: 82px 0 70px;
+    }
+
+    .eyebrow, .section-kicker {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--muted);
+      font: 11px var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #81b93f;
+      content: "";
+    }
+
+    h1 {
+      max-width: 580px;
+      margin: 23px 0 20px;
+      font-size: clamp(42px, 6vw, 72px);
+      font-weight: 740;
+      letter-spacing: -.075em;
+      line-height: 1.08;
+    }
+
+    h1 span { color: var(--teal); }
+
+    .hero-copy {
+      max-width: 500px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 19px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 7px;
+      background: var(--deep);
+      color: white;
+      font-size: 13px;
+      font-weight: 650;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); background: #27443d; }
+    .button svg { width: 15px; height: 15px; }
+
+    .text-link {
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration-color: #aeb9b0;
+      text-underline-offset: 4px;
+    }
+
+    .map-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 365px;
+      border: 1px solid #293d37;
+      border-radius: 12px;
+      background: #172b27;
+      box-shadow: 0 22px 65px #1e33241a;
+    }
+
+    .map-card::before, .map-card::after {
+      position: absolute;
+      z-index: 1;
+      border: 1px solid #9edb7d26;
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .map-card::before { width: 370px; height: 370px; top: -150px; right: -120px; }
+    .map-card::after { width: 250px; height: 250px; top: -90px; right: -60px; }
+
+    .map-topline {
+      position: absolute;
+      z-index: 2;
+      top: 20px;
+      left: 21px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #e2eee6;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px #c9f36a;
+    }
+
+    .map-label {
+      position: absolute;
+      z-index: 2;
+      right: 20px;
+      bottom: 18px;
+      color: #9cad9f;
+      font: 10px var(--mono);
+      letter-spacing: .04em;
+    }
+
+    .map-svg { display: block; width: 100%; height: 365px; }
+    .road { fill: none; stroke: #344a43; stroke-width: 16; }
+    .road-line { fill: none; stroke: #71847a; stroke-width: 1; stroke-dasharray: 4 7; opacity: .7; }
+    .route { fill: none; stroke: #c9f36a; stroke-width: 2; stroke-dasharray: 4 6; }
+
+    .signal {
+      fill: #c9f36a;
+      stroke: #c9f36a;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulse 2.8s ease-out infinite;
+    }
+
+    .signal:nth-of-type(2) { animation-delay: .75s; }
+    .signal:nth-of-type(3) { animation-delay: 1.45s; }
+
+    @keyframes pulse {
+      0% { opacity: .75; transform: scale(.65); }
+      70%, 100% { opacity: 0; transform: scale(2.4); }
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .fact { padding: 21px 22px 21px 0; }
+    .fact + .fact { padding-left: 22px; border-left: 1px solid var(--line); }
+    .fact-label { color: var(--muted); font: 10px var(--mono); letter-spacing: .08em; }
+    .fact-value { margin-top: 8px; font-size: 14px; font-weight: 650; }
+
+    .section { padding: 92px 0; }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+
+    .section-kicker { color: var(--teal); }
+
+    h2 {
+      margin: 12px 0 0;
+      font-size: clamp(28px, 4vw, 42px);
+      letter-spacing: -.055em;
+      line-height: 1.2;
+    }
+
+    .section-intro {
+      max-width: 390px;
+      margin: 0 0 3px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+    .feature {
+      min-height: 235px;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fbfcf9;
+    }
+
+    .feature-number { color: var(--teal); font: 11px var(--mono); }
+
+    .feature h3 {
+      margin: 39px 0 10px;
+      font-size: 18px;
+      letter-spacing: -.035em;
+    }
+
+    .feature p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.85; }
+
+    .message-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      margin-top: 23px;
+      padding: 16px 19px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #eef1eb;
+    }
+
+    .message-label { margin-right: auto; color: var(--muted); font-size: 12px; }
+
+    .tag {
+      padding: 6px 9px;
+      border: 1px solid #d5ddd3;
+      border-radius: 5px;
+      background: var(--paper);
+      color: #354940;
+      font: 10px var(--mono);
+    }
+
+    .workflow {
+      background: var(--deep);
+      color: #eff5ee;
+    }
+
+    .workflow .section-kicker { color: var(--green); }
+    .workflow .section-intro { color: #aab9af; }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 42px;
+      border-top: 1px solid #ffffff24;
+    }
+
+    .flow-step {
+      position: relative;
+      padding: 24px 20px 0 0;
+    }
+
+    .flow-step + .flow-step { padding-left: 22px; border-left: 1px solid #ffffff24; }
+    .flow-index { color: var(--green); font: 11px var(--mono); }
+    .flow-step h3 { margin: 18px 0 8px; font-size: 15px; }
+    .flow-step p { max-width: 210px; margin: 0; color: #aab9af; font-size: 12px; line-height: 1.8; }
+
+    .stack-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: 65px; align-items: start; }
+    .stack-copy { color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .stack-list { border-top: 1px solid var(--line); }
+
+    .stack-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 20px;
+      padding: 17px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .stack-name { font-weight: 650; }
+    .stack-detail { color: var(--muted); }
+
+    .closing {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 75px;
+      padding: 34px 38px;
+      border: 1px solid #d8e6bf;
+      border-radius: 10px;
+      background: #edf4df;
+    }
+
+    .closing h2 { font-size: 25px; }
+    .closing p { margin: 9px 0 0; color: var(--muted); font-size: 13px; }
+    .closing .button { flex: 0 0 auto; }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 21px 0 27px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    footer a { text-decoration: none; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      .topbar { height: 66px; }
+      .topnav { gap: 15px; }
+      .topnav a:not(.repo-link) { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 35px; padding: 62px 0 48px; }
+      .map-card, .map-svg { min-height: 310px; height: 310px; }
+      .facts { grid-template-columns: repeat(2, 1fr); }
+      .fact { padding: 17px 12px 17px 0; }
+      .fact + .fact { padding-left: 14px; }
+      .fact:nth-child(3) { padding-left: 0; border-left: 0; }
+      .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .section { padding: 68px 0; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature { min-height: auto; }
+      .feature h3 { margin-top: 25px; }
+      .flow { grid-template-columns: repeat(2, 1fr); row-gap: 28px; }
+      .flow-step:nth-child(3) { padding-left: 0; border-left: 0; }
+      .stack-layout { grid-template-columns: 1fr; gap: 20px; }
+      .stack-row { grid-template-columns: 115px 1fr; gap: 10px; }
+      .closing { align-items: start; flex-direction: column; margin-bottom: 52px; padding: 26px; }
+    }
+
+    @media (max-width: 420px) {
+      .hero-actions { align-items: start; flex-direction: column; gap: 15px; }
+      .message-label { width: 100%; }
+      .flow-step { padding-right: 12px; }
+      .flow-step + .flow-step { padding-left: 13px; }
+      .flow-step:nth-child(3) { padding-left: 0; }
+      footer { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#top" aria-label="StarCloud 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M3 15.5 8 4l3.2 7.1L13 7l4 8.5H3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="13" cy="7" r="1.2" fill="currentColor"/></svg>
+      </span>
+      StarCloud
+    </a>
+    <nav class="topnav" aria-label="页面导航">
+      <a href="#features">功能</a>
+      <a href="#workflow">数据流程</a>
+      <a href="#stack">技术栈</a>
+      <a class="repo-link" href="https://github.com/corganhejijun/Qt_GUI" target="_blank" rel="noreferrer">查看源码 ↗</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow">V2X DATA EXPLORER · QT DESKTOP</div>
+        <h1 id="hero-title">把 V2X 消息<br><span>放回道路现场。</span></h1>
+        <p class="hero-copy">StarCloud 是一个面向车路协同数据观测与分析的桌面应用。它把消息解析、地图位置和历史日志串在一起，让路侧与车端数据更直观、更容易追溯。</p>
+        <div class="hero-actions">
+          <a class="button" href="https://github.com/corganhejijun/Qt_GUI" target="_blank" rel="noreferrer">
+            探索 GitHub 仓库
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="text-link" href="#features">了解项目功能</a>
+        </div>
+      </div>
+
+      <div class="map-card" role="img" aria-label="车路协同消息在道路地图上的示意图，非真实采集数据">
+        <div class="map-topline"><span class="live-dot"></span> MAP VIEW <span style="color:#91a299;font-weight:400">/ 消息位置示意</span></div>
+        <svg class="map-svg" viewBox="0 0 520 365" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path class="road" d="M-25 291 127 180 238 213 376 104 548 144"/>
+          <path class="road-line" d="M-25 291 127 180 238 213 376 104 548 144"/>
+          <path class="road" d="M72 -22 127 180 238 213 278 389"/>
+          <path class="road-line" d="M72 -22 127 180 238 213 278 389"/>
+          <path class="road" d="M376 104 407 9M238 213 405 300 550 259"/>
+          <path class="road-line" d="M376 104 407 9M238 213 405 300 550 259"/>
+          <path d="M-10 262 127 160 238 194 376 84 531 125" fill="none" stroke="#1b322b" stroke-width="5"/>
+          <path class="route" d="M80 267 127 180 238 213 376 104 455 125"/>
+          <g fill="#c9f36a" opacity=".8">
+            <circle cx="127" cy="180" r="3"/><circle cx="238" cy="213" r="3"/>
+            <circle cx="376" cy="104" r="3"/><circle cx="455" cy="125" r="3"/>
+          </g>
+          <g>
+            <circle cx="127" cy="180" r="9" fill="none" stroke="#c9f36a" stroke-width="1.5" class="signal"/>
+            <circle cx="238" cy="213" r="9" fill="none" stroke="#c9f36a" stroke-width="1.5" class="signal"/>
+            <circle cx="376" cy="104" r="9" fill="none" stroke="#c9f36a" stroke-width="1.5" class="signal"/>
+          </g>
+          <g fill="#eff5ee" font-family="monospace" font-size="9" opacity=".72">
+            <text x="146" y="170">OBU</text><text x="257" y="201">RSU</text><text x="394" y="96">SPAT</text>
+          </g>
+          <g fill="#91a299" font-family="monospace" font-size="8" opacity=".58">
+            <text x="40" y="102">ROAD NETWORK</text><text x="318" y="265">V2X / LIVE DATA</text>
+          </g>
+        </svg>
+        <div class="map-label">CONCEPTUAL VISUAL · NOT LIVE DATA</div>
+      </div>
+    </section>
+
+    <section class="wrap facts" aria-label="项目概况">
+      <div class="fact"><div class="fact-label">PROJECT</div><div class="fact-value">StarCloud</div></div>
+      <div class="fact"><div class="fact-label">CATEGORY</div><div class="fact-value">V2X 数据观测与分析</div></div>
+      <div class="fact"><div class="fact-label">APP TYPE</div><div class="fact-value">Qt 桌面应用</div></div>
+      <div class="fact"><div class="fact-label">INTERFACE</div><div class="fact-value">触控友好 · 地图联动</div></div>
+    </section>
+
+    <section class="wrap section" id="features">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">01 / WHAT IT DOES</div>
+          <h2>从实时观测，到回看分析。</h2>
+        </div>
+        <p class="section-intro">把分散在消息、设备与地图里的信息放进同一套工作流，方便现场观察，也为问题复盘留下一条清晰路径。</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="feature-number">01 — LIVE</div>
+          <h3>实时消息观测</h3>
+          <p>查看消息结构与解析字段，按需配置观测项；同时浏览设备列表、设备类型和周边消息状态。</p>
+        </article>
+        <article class="feature">
+          <div class="feature-number">02 — MAP</div>
+          <h3>设备与道路地图</h3>
+          <p>将车端、路侧及道路相关数据映射到地图，并通过地图联动查看消息位置与路网信息。</p>
+        </article>
+        <article class="feature">
+          <div class="feature-number">03 — REPLAY</div>
+          <h3>日志回放与复盘</h3>
+          <p>管理已录制的数据，回放历史消息、添加时间标记，并结合统计视图进行进一步分析。</p>
+        </article>
+      </div>
+
+      <div class="message-strip" aria-label="支持观测的消息类型">
+        <span class="message-label">项目中的 V2X 消息类型</span>
+        <span class="tag">BSM</span><span class="tag">RSM</span><span class="tag">RSI</span><span class="tag">SPAT</span><span class="tag">MAP</span>
+      </div>
+    </section>
+
+    <section class="workflow section" id="workflow">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">02 / DATA FLOW</div>
+            <h2>让一条消息有迹可循。</h2>
+          </div>
+          <p class="section-intro">实时模式与回放模式共享地图和消息观测能力；数据平台负责接入与检索，界面负责呈现与交互。</p>
+        </div>
+        <div class="flow">
+          <article class="flow-step"><div class="flow-index">STEP 01</div><h3>数据接入</h3><p>通过项目的数据平台接口获取 V2X 消息与日志。</p></article>
+          <article class="flow-step"><div class="flow-index">STEP 02</div><h3>解析与筛选</h3><p>按消息类型、设备与观测项组织内容。</p></article>
+          <article class="flow-step"><div class="flow-index">STEP 03</div><h3>地图联动</h3><p>借助 Qt WebChannel 将位置与路网信息送至地图视图。</p></article>
+          <article class="flow-step"><div class="flow-index">STEP 04</div><h3>回放复盘</h3><p>重新检视历史记录，结合标记和统计视图分析。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="stack">
+      <div class="stack-layout">
+        <div>
+          <div class="section-kicker">03 / UNDER THE HOOD</div>
+          <h2>原生界面，<br>连接 Web 地图。</h2>
+          <p class="stack-copy">应用主体采用 Qt Widgets 构建，并通过嵌入式地图页面承载地理可视化。消息处理与界面更新使用独立线程和信号槽衔接。</p>
+        </div>
+        <div class="stack-list">
+          <div class="stack-row"><div class="stack-name">C++ / Qt</div><div class="stack-detail">Widgets、信号槽与线程化数据更新</div></div>
+          <div class="stack-row"><div class="stack-name">Qt WebEngine</div><div class="stack-detail">在桌面界面内嵌地图页面</div></div>
+          <div class="stack-row"><div class="stack-name">Qt WebChannel</div><div class="stack-detail">连接 C++ 对象与地图 JavaScript</div></div>
+          <div class="stack-row"><div class="stack-name">Qt Charts</div><div class="stack-detail">为回放分析界面提供图表能力</div></div>
+          <div class="stack-row"><div class="stack-name">qmake</div><div class="stack-detail">以 StarCloud.pro 管理应用构建配置</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap closing">
+      <div>
+        <div class="section-kicker">EXPLORE THE PROJECT</div>
+        <h2>想看看它是怎么实现的吗？</h2>
+        <p>前往 GitHub 查看 StarCloud 项目源码与目录结构。</p>
+      </div>
+      <a class="button" href="https://github.com/corganhejijun/Qt_GUI" target="_blank" rel="noreferrer">
+        打开 GitHub 仓库
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>StarCloud · V2X 数据观测与分析</span>
+    <a href="https://github.com/corganhejijun/Qt_GUI" target="_blank" rel="noreferrer">Source on GitHub ↗</a>
+  </footer>
+</body>
+</html>
