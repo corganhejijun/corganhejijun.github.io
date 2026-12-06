@@ -167,78 +167,36 @@
       text-underline-offset: 4px;
     }
 
-    .map-card {
-      position: relative;
-      overflow: hidden;
-      min-height: 365px;
+    .qt-preview {
+      width: min(100%, 340px);
+      margin: 0;
+      justify-self: center;
+    }
+
+    .qt-preview img {
+      display: block;
+      width: 100%;
+      height: auto;
       border: 1px solid #293d37;
-      border-radius: 12px;
-      background: #172b27;
+      border-radius: 10px;
+      background: #e7eef1;
       box-shadow: 0 22px 65px #1e33241a;
     }
 
-    .map-card::before, .map-card::after {
-      position: absolute;
-      z-index: 1;
-      border: 1px solid #9edb7d26;
-      border-radius: 50%;
-      content: "";
-      pointer-events: none;
-    }
-
-    .map-card::before { width: 370px; height: 370px; top: -150px; right: -120px; }
-    .map-card::after { width: 250px; height: 250px; top: -90px; right: -60px; }
-
-    .map-topline {
-      position: absolute;
-      z-index: 2;
-      top: 20px;
-      left: 21px;
+    .qt-preview figcaption {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      color: #e2eee6;
-      font-size: 12px;
-      font-weight: 600;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
     }
 
-    .live-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 12px #c9f36a;
-    }
-
-    .map-label {
-      position: absolute;
-      z-index: 2;
-      right: 20px;
-      bottom: 18px;
-      color: #9cad9f;
+    .qt-preview figcaption strong {
+      color: var(--ink);
       font: 10px var(--mono);
-      letter-spacing: .04em;
-    }
-
-    .map-svg { display: block; width: 100%; height: 365px; }
-    .road { fill: none; stroke: #344a43; stroke-width: 16; }
-    .road-line { fill: none; stroke: #71847a; stroke-width: 1; stroke-dasharray: 4 7; opacity: .7; }
-    .route { fill: none; stroke: #c9f36a; stroke-width: 2; stroke-dasharray: 4 6; }
-
-    .signal {
-      fill: #c9f36a;
-      stroke: #c9f36a;
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: pulse 2.8s ease-out infinite;
-    }
-
-    .signal:nth-of-type(2) { animation-delay: .75s; }
-    .signal:nth-of-type(3) { animation-delay: 1.45s; }
-
-    @keyframes pulse {
-      0% { opacity: .75; transform: scale(.65); }
-      70%, 100% { opacity: 0; transform: scale(2.4); }
+      letter-spacing: .08em;
     }
 
     .facts {
@@ -398,7 +356,7 @@
       .topnav { gap: 15px; }
       .topnav a:not(.repo-link) { display: none; }
       .hero { grid-template-columns: 1fr; gap: 35px; padding: 62px 0 48px; }
-      .map-card, .map-svg { min-height: 310px; height: 310px; }
+      .qt-preview { width: min(100%, 340px); }
       .facts { grid-template-columns: repeat(2, 1fr); }
       .fact { padding: 17px 12px 17px 0; }
       .fact + .fact { padding-left: 14px; }
@@ -461,35 +419,13 @@
         </div>
       </div>
 
-      <div class="map-card" role="img" aria-label="车路协同消息在道路地图上的示意图，非真实采集数据">
-        <div class="map-topline"><span class="live-dot"></span> MAP VIEW <span style="color:#91a299;font-weight:400">/ 消息位置示意</span></div>
-        <svg class="map-svg" viewBox="0 0 520 365" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <path class="road" d="M-25 291 127 180 238 213 376 104 548 144"/>
-          <path class="road-line" d="M-25 291 127 180 238 213 376 104 548 144"/>
-          <path class="road" d="M72 -22 127 180 238 213 278 389"/>
-          <path class="road-line" d="M72 -22 127 180 238 213 278 389"/>
-          <path class="road" d="M376 104 407 9M238 213 405 300 550 259"/>
-          <path class="road-line" d="M376 104 407 9M238 213 405 300 550 259"/>
-          <path d="M-10 262 127 160 238 194 376 84 531 125" fill="none" stroke="#1b322b" stroke-width="5"/>
-          <path class="route" d="M80 267 127 180 238 213 376 104 455 125"/>
-          <g fill="#c9f36a" opacity=".8">
-            <circle cx="127" cy="180" r="3"/><circle cx="238" cy="213" r="3"/>
-            <circle cx="376" cy="104" r="3"/><circle cx="455" cy="125" r="3"/>
-          </g>
-          <g>
-            <circle cx="127" cy="180" r="9" fill="none" stroke="#c9f36a" stroke-width="1.5" class="signal"/>
-            <circle cx="238" cy="213" r="9" fill="none" stroke="#c9f36a" stroke-width="1.5" class="signal"/>
-            <circle cx="376" cy="104" r="9" fill="none" stroke="#c9f36a" stroke-width="1.5" class="signal"/>
-          </g>
-          <g fill="#eff5ee" font-family="monospace" font-size="9" opacity=".72">
-            <text x="146" y="170">OBU</text><text x="257" y="201">RSU</text><text x="394" y="96">SPAT</text>
-          </g>
-          <g fill="#91a299" font-family="monospace" font-size="8" opacity=".58">
-            <text x="40" y="102">ROAD NETWORK</text><text x="318" y="265">V2X / LIVE DATA</text>
-          </g>
-        </svg>
-        <div class="map-label">CONCEPTUAL VISUAL · NOT LIVE DATA</div>
-      </div>
+      <figure class="qt-preview">
+        <img src="starcloud-ui.png" width="1200" height="1920" alt="StarCloud 实时模式 Qt 界面静态渲染，按主程序旋转 90 度；未连接地图和实时数据">
+        <figcaption>
+          <strong>REAL QT UI · REALTIME MODE</strong>
+          <span>基于项目 Qt Designer 界面与资源渲染；地图和实时数据未连接，字体使用 Windows 回退。</span>
+        </figcaption>
+      </figure>
     </section>
 
     <section class="wrap facts" aria-label="项目概况">
