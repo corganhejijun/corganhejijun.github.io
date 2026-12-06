@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f6f2">
-  <meta name="description" content="gsFrame 智能信息化综合监测平台：设备导航、实时监测画面、历史趋势查询，以及用户、视频和数据源管理。">
+  <meta name="description" content="安利股份生产与设备能源信息管理系统：厂区导航、生产线监测、历史趋势、能源统计与设备运维。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="gsFrame — 让设备状态一目了然">
-  <meta property="og:description" content="围绕设备导航、可配置监测画面与数据查询，了解 gsFrame 的功能模块。">
-  <title>gsFrame — 智能信息化综合监测平台</title>
+  <meta property="og:title" content="安利股份生产与设备能源信息管理系统">
+  <meta property="og:description" content="从厂区地图、生产线状态到能耗与设备运维，了解各业务模块。">
+  <title>安利股份生产与设备能源信息管理系统</title>
   <style>
     :root {
       color-scheme: light;
@@ -121,17 +121,14 @@
       font-size: 13px;
       font-weight: 650;
       text-decoration: none;
-      transition: transform .18s ease, background .18s ease;
     }
-    .button:hover { transform: translateY(-2px); background: #27443d; }
     .text-link { color: var(--muted); font-size: 13px; text-underline-offset: 4px; }
     figure { margin: 0; }
-    .hero-shot { width: 100%; }
     .hero-shot img, .module-shot img, .mini-shot img {
       display: block;
       width: 100%;
       height: auto;
-      border: 1px solid #293d37;
+      border: 1px solid #cbd6d0;
       border-radius: 9px;
       background: #e7eef1;
       box-shadow: 0 20px 55px #1e33241a;
@@ -198,11 +195,10 @@
       content: "";
     }
     .module-shot { min-width: 0; }
-    .admin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .admin-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .admin-card { padding: 17px; border: 1px solid var(--line); border-radius: 9px; background: #fbfcf9; }
-    .admin-card h3 { margin: 19px 0 8px; font-size: 16px; letter-spacing: -.03em; }
-    .admin-card p { min-height: 65px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
-    .admin-card figcaption { justify-content: flex-start; font-size: 10px; }
+    .admin-card h3 { margin: 12px 0 8px; font-size: 18px; letter-spacing: -.03em; }
+    .admin-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
     .mini-shot { margin-top: 17px; }
     .mini-shot img { border-color: #cbd6d0; box-shadow: none; }
     .flow {
@@ -254,7 +250,6 @@
       .module, .module:nth-of-type(even) { grid-template-columns: 1fr; gap: 24px; }
       .module:nth-of-type(even) .module-copy { order: initial; }
       .admin-grid { grid-template-columns: 1fr; }
-      .admin-card p { min-height: 0; }
       .flow-list { grid-template-columns: repeat(2, 1fr); row-gap: 26px; }
       .flow-step:nth-child(3) { padding-left: 0; border-left: 0; }
     }
@@ -273,14 +268,14 @@
 </head>
 <body>
   <header class="wrap topbar">
-    <a class="brand" href="#top" aria-label="gsFrame 项目介绍">
-      <span class="brand-mark" aria-hidden="true">g</span>
-      gsFrame
+    <a class="brand" href="#top" aria-label="生产与设备能源信息管理系统项目介绍">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      生产现场管理
     </a>
     <nav class="topnav" aria-label="页面导航">
-      <a href="#modules">功能模块</a>
-      <a href="#management">平台管理</a>
-      <a href="#workflow">使用流程</a>
+      <a href="#modules">生产与能耗</a>
+      <a href="#management">设备运维</a>
+      <a href="#workflow">业务流程</a>
       <a class="blog-link" href="/">返回博客</a>
     </nav>
   </header>
@@ -288,172 +283,163 @@
   <main id="top">
     <section class="wrap hero" aria-labelledby="hero-title">
       <div>
-        <div class="eyebrow">SMART MONITORING · GSFRAME</div>
-        <h1 id="hero-title">让每台设备，<br><span>都有自己的监测视图。</span></h1>
-        <p class="hero-copy">gsFrame 是一套面向设备与生产现场的综合监测平台。它把设备导航、运行状态、监测画面和数据查询放到同一个工作入口，让现场信息更容易查看，也更方便按业务调整。</p>
+        <div class="eyebrow">PRODUCTION · EQUIPMENT · ENERGY</div>
+        <h1 id="hero-title">从厂区到产线，<br><span>现场状态一屏掌握。</span></h1>
+        <p class="hero-copy">安利股份生产与设备能源信息管理系统，把厂区车间入口、生产线运行、能耗统计和设备运维放在同一套业务界面中。工作人员可从厂区平面图进入现场模块，再查看产线状态、历史变化与设备记录。</p>
         <div class="hero-actions">
-          <a class="button" href="#modules">浏览功能模块 <span aria-hidden="true">→</span></a>
-          <a class="text-link" href="#management">查看管理功能</a>
+          <a class="button" href="#modules">浏览业务模块 <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="#management">查看设备运维</a>
         </div>
       </div>
       <figure class="hero-shot">
-        <img src="monitoring-overview.svg" width="1920" height="1000" alt="gsFrame 监测总览界面示意，包含设备导航、状态卡片和监测画面">
+        <img src="01-factory-map.png" width="2049" height="1152" alt="安利股份厂区平面布局图，标出生产车间、仓库、罐区和辅助设施">
         <figcaption>
-          <strong>MONITORING OVERVIEW</strong>
-          <span>设备层级与当前监测画面集中呈现</span>
+          <strong>FACTORY MAP</strong>
+          <span>从厂区平面图定位生产区域与现场入口</span>
         </figcaption>
       </figure>
     </section>
 
     <section class="wrap facts" aria-label="项目功能概览">
-      <div class="fact"><div class="fact-label">01 / NAVIGATION</div><div class="fact-value">设备树导航</div></div>
-      <div class="fact"><div class="fact-label">02 / MONITORING</div><div class="fact-value">实时状态监测</div></div>
-      <div class="fact"><div class="fact-label">03 / LAYOUT</div><div class="fact-value">监测画面组态</div></div>
-      <div class="fact"><div class="fact-label">04 / HISTORY</div><div class="fact-value">历史趋势查询</div></div>
+      <div class="fact"><div class="fact-label">01 / FACTORY</div><div class="fact-value">厂区平面导航</div></div>
+      <div class="fact"><div class="fact-label">02 / PRODUCTION</div><div class="fact-value">生产状态监测</div></div>
+      <div class="fact"><div class="fact-label">03 / ENERGY</div><div class="fact-value">燃气与电耗统计</div></div>
+      <div class="fact"><div class="fact-label">04 / EQUIPMENT</div><div class="fact-value">设备台账与运维</div></div>
     </section>
 
     <section class="wrap section" id="modules">
       <div class="section-heading">
         <div>
-          <div class="kicker">01 / MONITORING MODULES</div>
-          <h2>从设备入口，到运行现场。</h2>
+          <div class="kicker">01 / PRODUCTION & ENERGY</div>
+          <h2>沿着生产区域，查看现场运行。</h2>
         </div>
-        <p class="section-intro">先通过设备层级找到对象，再进入对应监测画面；现场状态、画面内容和历史数据围绕同一个设备组织。</p>
+        <p class="section-intro">系统围绕车间、产线和设备组织信息，既可总览各生产单元状态，也可深入单条产线查看实时参数。</p>
       </div>
 
       <article class="module">
         <div class="module-copy">
-          <div class="module-number">MODULE 01 — LIVE VIEW</div>
-          <h3>监测总览：按页面查看现场状态</h3>
-          <p>首页将可访问的监测页面整理成卡片。进入页面后，左侧设备树用于切换设备或区域，右侧显示相应监测画面；多个已打开页面可以通过页签切换。</p>
+          <div class="module-number">MODULE 01 — PRODUCTION OVERVIEW</div>
+          <h3>生产总览：各工艺单元状态集中呈现</h3>
+          <p>总览页把湿法线、干法线、配料、后处理、树脂、DMF 回收和锅炉等生产单元放在同一屏幕。通过运行、故障和停止状态标识，快速找到需要关注的区域。</p>
           <ul class="points">
-            <li>按设备和所属关系组织监测对象</li>
-            <li>通过卡片进入对应生产监测画面</li>
-            <li>窗口可显示数值、状态、报警文本、视频入口等内容</li>
+            <li>按工艺单元查看生产设备启停状态</li>
+            <li>可进入湿法、干法、后处理等现场页面</li>
+            <li>同屏覆盖树脂、回收和锅炉等辅助生产区域</li>
           </ul>
         </div>
         <figure class="module-shot">
-          <img src="monitoring-overview.svg" width="1920" height="1000" loading="lazy" alt="监测总览与设备树界面示意图">
-          <figcaption><strong>SCREEN 01</strong><span>监测首页与设备树</span></figcaption>
+          <img src="02-production-overview.png" width="2049" height="1152" loading="lazy" alt="生产设备启停状态总览，按湿法线、干法线、后处理、树脂、DMF回收和锅炉分组">
+          <figcaption><strong>SCREEN 01</strong><span>生产工艺单元与设备状态总览</span></figcaption>
         </figure>
       </article>
 
       <article class="module">
         <div class="module-copy">
-          <div class="module-number">MODULE 02 — EQUIPMENT</div>
-          <h3>设备目录：从层级快速定位页面</h3>
-          <p>设备与页面按所属关系构成树形目录。选择设备节点后，平台打开关联的设备页面；选择上级节点时，可以浏览其下属设备或页面。</p>
+          <div class="module-number">MODULE 02 — LINE MONITORING</div>
+          <h3>产线监测：查看关键参数与设备画面</h3>
+          <p>进入干法产线后，可查看产量、车速、风压、电力负荷和故障时间等关键指标，并结合产线设备示意图了解现场设备分布。</p>
           <ul class="points">
-            <li>维护设备名称、所属关系和页面入口</li>
-            <li>按区域、产线或现场结构整理节点</li>
-            <li>选择上级节点可浏览其下属设备页面</li>
+            <li>按产线查看关键生产参数和设备状态</li>
+            <li>从同一界面进入报警设置与参数浏览</li>
+            <li>支持发起设备报修和故障清除流程</li>
           </ul>
         </div>
         <figure class="module-shot">
-          <img src="equipment-directory.svg" width="1600" height="920" loading="lazy" alt="设备管理界面示意图，展示设备配置表单和设备列表">
-          <figcaption><strong>SCREEN 02</strong><span>设备信息与所属关系管理</span></figcaption>
+          <img src="03-dry-production-line.png" width="2049" height="1152" loading="lazy" alt="D3干法产线实时监测页面，包含产量、车速、风压、电力负荷和设备示意图">
+          <figcaption><strong>SCREEN 02</strong><span>干法产线实时监测与报修入口</span></figcaption>
         </figure>
       </article>
 
       <article class="module">
         <div class="module-copy">
-          <div class="module-number">MODULE 03 — SCREEN LAYOUT</div>
-          <h3>画面组态：按现场需要摆放监测窗口</h3>
-          <p>管理员可以为监测页面新增窗口，设置窗口类型、显示尺寸、坐标、颜色和数据参数。预览区支持拖动与调整大小，保存后即可更新页面布局。</p>
+          <div class="module-number">MODULE 03 — HISTORY TRENDS</div>
+          <h3>历史趋势：按时间区间回看点位变化</h3>
+          <p>历史趋势页提供两组独立的查询区域。选择起止时间和点位后，可查看对应数据曲线，便于对照不同时间段的运行变化。</p>
           <ul class="points">
-            <li>支持数值、按钮、视频、报警文本、柱状图和状态指示等窗口类型</li>
-            <li>按需要选择数据点、单位、阈值与状态颜色</li>
-            <li>通过画面预览调整窗口位置和大小</li>
+            <li>设置开始与结束时间，定位历史数据区间</li>
+            <li>按点位名称发起查询</li>
+            <li>并列展示两组时间范围的趋势曲线</li>
           </ul>
         </div>
         <figure class="module-shot">
-          <img src="screen-layout.svg" width="1920" height="1080" loading="lazy" alt="监测画面组态界面示意图，展示窗口属性表单和可编辑预览">
-          <figcaption><strong>SCREEN 03</strong><span>窗口配置与画面预览</span></figcaption>
+          <img src="04-history-trends.png" width="2049" height="1152" loading="lazy" alt="历史趋势查询界面，展示两组时间与点位条件及对应曲线">
+          <figcaption><strong>SCREEN 03</strong><span>双区域历史点位趋势查询</span></figcaption>
         </figure>
       </article>
 
       <article class="module">
         <div class="module-copy">
-          <div class="module-number">MODULE 04 — DATA HISTORY</div>
-          <h3>历史趋势：按时间范围回看数据</h3>
-          <p>对启用历史曲线的数值窗口，可以选择起止日期与时间，查询数据服务中的历史点位，并在曲线图中查看数值随时间的变化。</p>
+          <div class="module-number">MODULE 04 — ENERGY OVERVIEW</div>
+          <h3>能源统计：按车间查看燃气与电力消耗</h3>
+          <p>能耗总览将锅炉燃气用量和各车间电耗按区域排列，并计算分类合计，便于从车间维度掌握能源使用情况。</p>
           <ul class="points">
-            <li>围绕当前监测点设置查询区间</li>
-            <li>以时间为横轴查看历史数值变化</li>
-            <li>曲线数据由配置的数据服务提供</li>
+            <li>查看锅炉及相关区域的燃气用量</li>
+            <li>按车间对照主变电耗分布</li>
+            <li>支持从能耗导航进入具体区域页面</li>
           </ul>
         </div>
         <figure class="module-shot">
-          <img src="history-trend.svg" width="1600" height="900" loading="lazy" alt="历史趋势查询界面示意图，展示时间范围选择和曲线图">
-          <figcaption><strong>SCREEN 04</strong><span>历史数据查询与趋势曲线</span></figcaption>
+          <img src="06-energy-overview.png" width="2049" height="1152" loading="lazy" alt="能源总览页面，按锅炉和车间组织燃气与电耗统计表">
+          <figcaption><strong>SCREEN 04</strong><span>燃气与电耗的车间维度总览</span></figcaption>
         </figure>
       </article>
+    </section>
+
+    <section class="wrap section" id="management">
+      <div class="section-heading">
+        <div>
+          <div class="kicker">02 / EQUIPMENT OPERATIONS</div>
+          <h2>设备资料与维护记录，按流程管理。</h2>
+        </div>
+        <p class="section-intro">设备管理覆盖台账检索和保养计划。维修与保养工作围绕设备档案组织，方便查看设备信息并跟进后续处理。</p>
+      </div>
+      <div class="admin-grid">
+        <article class="admin-card">
+          <div class="module-number">MANAGEMENT 01</div>
+          <h3>设备台账</h3>
+          <p>通过关键词或高级检索定位设备，浏览设备编号、类型、型号、使用地点、状态及所属关系等档案信息。</p>
+          <figure class="mini-shot">
+            <img src="05-equipment-register.png" width="2049" height="1152" loading="lazy" alt="设备台账查询页面，包含检索条件、设备列表和分页控件">
+            <figcaption><strong>SCREEN 05</strong><span>设备信息检索与台账列表</span></figcaption>
+          </figure>
+        </article>
+        <article class="admin-card">
+          <div class="module-number">MANAGEMENT 02</div>
+          <h3>设备保养计划</h3>
+          <p>按设备建立保养计划，记录使用部门、计划时间、检修部位、负责人、审批和保养完成情况；设备故障也可从产线页面提交报修。</p>
+          <figure class="mini-shot">
+            <img src="07-maintenance-plan.png" width="2049" height="1152" loading="lazy" alt="设备保养计划页面，包含计划检索、创建操作和维护记录列表">
+            <figcaption><strong>SCREEN 06</strong><span>保养计划与执行记录</span></figcaption>
+          </figure>
+        </article>
+      </div>
     </section>
 
     <section class="flow" id="workflow">
       <div class="wrap">
         <div class="section-heading">
           <div>
-            <div class="kicker">02 / DAILY WORKFLOW</div>
-            <h2>找到设备，进入画面，再回看变化。</h2>
+            <div class="kicker">03 / DAILY WORKFLOW</div>
+            <h2>从区域定位，到运行跟进。</h2>
           </div>
-          <p class="section-intro">平台围绕日常查看与维护组织操作路径：浏览目录、查看状态、查询历史；需要调整时，再到管理模块维护配置。</p>
+          <p class="section-intro">围绕生产现场的日常查看与设备维护，形成清晰的业务路径。</p>
         </div>
         <div class="flow-list">
-          <article class="flow-step"><div class="flow-index">STEP 01</div><h3>选择设备</h3><p>通过设备树或页面卡片定位目标区域与设备。</p></article>
-          <article class="flow-step"><div class="flow-index">STEP 02</div><h3>查看状态</h3><p>进入关联监测页面查看数值、状态和告警提示。</p></article>
-          <article class="flow-step"><div class="flow-index">STEP 03</div><h3>回看趋势</h3><p>对配置了历史查询的点位选择时间范围并查看曲线。</p></article>
-          <article class="flow-step"><div class="flow-index">STEP 04</div><h3>维护配置</h3><p>按权限维护设备、窗口、数据源及相关平台设置。</p></article>
+          <article class="flow-step"><div class="flow-index">STEP 01</div><h3>定位区域</h3><p>从厂区平面图选择车间、产线或辅助设施。</p></article>
+          <article class="flow-step"><div class="flow-index">STEP 02</div><h3>查看生产</h3><p>在总览或产线页面查看设备状态与关键参数。</p></article>
+          <article class="flow-step"><div class="flow-index">STEP 03</div><h3>回看数据</h3><p>按时间和点位查询历史曲线，或查看区域能耗。</p></article>
+          <article class="flow-step"><div class="flow-index">STEP 04</div><h3>跟进设备</h3><p>检索设备档案、安排保养或提交故障报修。</p></article>
         </div>
       </div>
     </section>
 
-    <section class="wrap section" id="management">
-      <div class="section-heading">
-        <div>
-          <div class="kicker">03 / PLATFORM MANAGEMENT</div>
-          <h2>把运行所需的配置，集中管理。</h2>
-        </div>
-        <p class="section-intro">管理入口覆盖账号、视频监控点和外部数据服务设置。管理员可以维护平台运行时引用的基础信息。</p>
-      </div>
-      <div class="admin-grid">
-        <article class="admin-card">
-          <div class="module-number">MANAGEMENT 01</div>
-          <h3>用户与权限</h3>
-          <p>维护平台用户、姓名、备注和管理员权限；管理员可新增、编辑或删除用户。</p>
-          <figure class="mini-shot">
-            <img src="user-management.svg" width="1600" height="900" loading="lazy" alt="用户管理界面示意图，展示用户表单和用户列表">
-            <figcaption><strong>SCREEN 05</strong><span>用户列表与权限维护</span></figcaption>
-          </figure>
-        </article>
-        <article class="admin-card">
-          <div class="module-number">MANAGEMENT 02</div>
-          <h3>视频监控点</h3>
-          <p>维护视频平台连接信息及监控点名称、编号，为监测画面中的视频窗口提供配置来源。</p>
-          <figure class="mini-shot">
-            <img src="video-management.svg" width="1600" height="900" loading="lazy" alt="视频管理界面示意图，展示平台连接配置和监控点列表">
-            <figcaption><strong>SCREEN 06</strong><span>平台设置与监控点管理</span></figcaption>
-          </figure>
-        </article>
-        <article class="admin-card">
-          <div class="module-number">MANAGEMENT 03</div>
-          <h3>数据源设置</h3>
-          <p>配置实时和历史数据服务的地址与接口路径，供监测窗口更新数值和趋势查询使用。</p>
-          <figure class="mini-shot">
-            <img src="data-source.svg" width="1600" height="900" loading="lazy" alt="数据源管理界面示意图，展示实时和历史服务地址配置">
-            <figcaption><strong>SCREEN 07</strong><span>实时与历史数据服务配置</span></figcaption>
-          </figure>
-        </article>
-      </div>
-    </section>
-
-    <section class="wrap note" aria-label="界面说明">
-      界面图片说明：当前代码仓库未附带可直接使用的运行环境截图。上图为依据现有页面组件与字段制作的静态界面示意，便于介绍各模块布局与功能；其中数据、账号和设备名称均为示例，并非真实运行数据。
+    <section class="wrap note" aria-label="截图说明">
+      截图依据 goldStar2016 项目中的旧版页面模板和本地静态资源在浏览器中渲染，未连接生产数据库。产线实时参数和历史曲线使用脱敏演示数据；厂区、能耗及设备页面不包含真实业务记录，截图用于说明功能模块与界面布局。
     </section>
   </main>
 
   <footer class="wrap">
-    <span>gsFrame · 智能信息化综合监测平台</span>
+    <span>安利股份生产与设备能源信息管理系统</span>
     <a href="/">Corgan's Blog</a>
   </footer>
 </body>
