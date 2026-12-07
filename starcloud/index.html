@@ -83,7 +83,8 @@
     .topnav a { text-decoration: none; }
     .topnav a:hover { color: var(--ink); }
 
-    .topnav .repo-link {
+    .topnav .repo-link,
+    .topnav .home-link {
       padding: 10px 15px;
       border: 1px solid var(--line);
       border-radius: 999px;
@@ -354,8 +355,10 @@
       .wrap { width: min(100% - 36px, 560px); }
       .topbar { height: 66px; }
       .topnav { gap: 15px; }
-      .topnav a:not(.repo-link) { display: none; }
+      .topnav a:not(.repo-link):not(.home-link) { display: none; }
       .hero { grid-template-columns: 1fr; gap: 35px; padding: 62px 0 48px; }
+      .topnav .repo-link { display: none; }
+      .topnav .home-link { padding: 8px 11px; }
       .qt-preview { width: min(100%, 560px); }
       .facts { grid-template-columns: repeat(2, 1fr); }
       .fact { padding: 17px 12px 17px 0; }
@@ -400,6 +403,7 @@
       <a href="#features">功能</a>
       <a href="#workflow">数据流程</a>
       <a href="#stack">技术栈</a>
+      <a class="home-link" href="/">返回主页</a>
       <a class="repo-link" href="https://github.com/corganhejijun/Qt_GUI" target="_blank" rel="noreferrer">查看源码 ↗</a>
     </nav>
   </header>

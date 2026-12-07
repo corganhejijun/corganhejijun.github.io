@@ -90,6 +90,15 @@
       color: var(--ink);
     }
 
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #c9cbc0;
+      border-radius: 999px;
+      padding: 9px 14px;
+      color: var(--ink);
+    }
+
     .repo-link svg { width: 14px; height: 14px; }
 
     .hero {
@@ -539,8 +548,9 @@
       .page { width: calc(100% - 36px); }
       .topbar { min-height: 68px; }
       .top-links { gap: 13px; }
-      .top-links > a:not(.repo-link) { display: none; }
-      .repo-link { padding: 8px 11px; }
+      .top-links > a:not(.repo-link):not(.home-link) { display: none; }
+      .repo-link { display: none; }
+      .home-link { padding: 8px 11px; }
       .hero { padding: 57px 0 43px; gap: 35px; }
       h1 { font-size: clamp(43px, 12vw, 61px); }
       .hero-copy { font-size: 13px; }
@@ -591,6 +601,7 @@
       <nav class="top-links" aria-label="页面导航">
         <a href="#workflow">工作流程</a>
         <a href="#features">功能细节</a>
+        <a class="home-link" href="/">返回主页</a>
         <a class="repo-link" href="https://github.com/corganhejijun/printer" target="_blank" rel="noreferrer">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.24.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.62 5.23-5.11 5.51.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
