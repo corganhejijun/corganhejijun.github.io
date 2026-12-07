@@ -191,6 +191,65 @@
     .project-card.wide .card-visual,
     .project-card.wide .cad-visual { height: 270px; }
 
+    .card-illustration {
+      position: relative;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .transit-visual {
+      background:
+        linear-gradient(160deg, transparent 48%, rgba(80, 106, 85, .09) 49% 53%, transparent 54%),
+        radial-gradient(circle at 25% 35%, #dce8d2, transparent 35%),
+        #e9eee6;
+    }
+    .transit-flow { display: flex; align-items: center; gap: 8px; color: #64755f; font: 9px var(--mono); }
+    .transit-flow span { padding: 11px 9px; border: 1px solid #cbd7c5; border-radius: 7px; background: #f7f8f3; }
+    .park-visual {
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 30% 36%, #cbdcbd 0 10%, transparent 11%),
+        radial-gradient(ellipse at 68% 32%, #d5e1ca 0 12%, transparent 13%),
+        radial-gradient(ellipse at 55% 72%, #c7d9bb 0 13%, transparent 14%),
+        #edf0e7;
+    }
+    .park-visual::before {
+      width: 52%;
+      height: 55%;
+      border: 2px dashed #829a7c;
+      border-radius: 48% 52% 47% 53%;
+      content: "";
+      transform: rotate(-22deg);
+    }
+    .fusion-visual {
+      background:
+        repeating-linear-gradient(to bottom, transparent 0 35px, rgba(91, 112, 90, .08) 36px),
+        #e9eee7;
+    }
+    .fusion-bars { height: 62%; width: 68%; display: flex; align-items: end; gap: 8px; padding: 12px; border: 1px solid #d5ddd1; border-radius: 8px; background: rgba(248, 249, 245, .9); }
+    .fusion-bars i { flex: 1; background: #8ca77c; border-radius: 3px 3px 0 0; }
+    .fusion-bars i:nth-child(1) { height: 38%; }
+    .fusion-bars i:nth-child(2) { height: 67%; }
+    .fusion-bars i:nth-child(3) { height: 48%; }
+    .fusion-bars i:nth-child(4) { height: 84%; }
+    .fusion-bars i:nth-child(5) { height: 58%; }
+    .fusion-bars i:nth-child(6) { height: 94%; }
+    .validation-visual { display: grid; place-items: center; background: radial-gradient(circle, #f8f9f4 0 24%, transparent 25%), conic-gradient(from 25deg, #9fb68d 0 22%, #dce5d5 22% 25%, #819f8a 25% 48%, #dce5d5 48% 51%, #aac0ad 51% 74%, #dce5d5 74% 77%, #93a47c 77%); }
+    .validation-visual::before {
+      width: 38%;
+      aspect-ratio: 1;
+      border: 1px solid #ccd8c6;
+      border-radius: 50%;
+      background: rgba(250, 251, 247, .88);
+      content: "C-V2X";
+      color: #445d4e;
+      display: grid;
+      place-items: center;
+      font: 10px var(--mono);
+    }
+
     .card-head {
       position: absolute;
       z-index: 3;
@@ -382,7 +441,7 @@
       <section class="projects" id="projects" aria-labelledby="projects-title">
         <div class="section-head">
           <h2 id="projects-title">精选项目</h2>
-          <span>01 — 03</span>
+          <span>01 — 07</span>
         </div>
 
         <div class="project-grid">
@@ -438,6 +497,82 @@
               <p>Windows 三维实体查看、分层切片与轮廓重建工具。支持 STEP / STL 导入，以及 SLC / DXF 切片文件交换。</p>
               <div class="tags" aria-label="技术标签">
                 <span>C# / WPF</span><span>Open CASCADE</span><span>Direct3D</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="project-card compact" href="/smart-transit/" aria-label="查看智慧公交协同项目介绍">
+            <div class="card-head">
+              <span class="card-index">PROJECT 04</span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="card-visual transit-visual">
+              <div class="card-illustration" aria-hidden="true">
+                <div class="transit-flow"><span>车端</span><b>↔</b><span>道路</span><b>↔</b><span>平台</span></div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-category">智慧交通 · 方案展示</div>
+              <h3>智慧公交协同</h3>
+              <p>围绕车辆运行、道路感知与云端监管，梳理智慧公交线路的运行协同和事件处置流程。</p>
+              <div class="tags" aria-label="项目主题">
+                <span>车路协同</span><span>运行监管</span><span>数据分析</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="project-card compact" href="/smart-park/" aria-label="查看智慧网联公园方案介绍">
+            <div class="card-head">
+              <span class="card-index">PROJECT 05</span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="card-visual park-visual">
+              <div class="card-illustration" aria-hidden="true"></div>
+            </div>
+            <div class="card-body">
+              <div class="card-category">智慧园区 · 方案展示</div>
+              <h3>智慧网联公园</h3>
+              <p>结合园区车辆、道路感知、游览导引和运营管理，探索数字化园区服务的协同体验。</p>
+              <div class="tags" aria-label="项目主题">
+                <span>5G-V2X</span><span>智慧导览</span><span>园区运营</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="project-card compact" href="/data-fusion/" aria-label="查看多源数据融合分析平台介绍">
+            <div class="card-head">
+              <span class="card-index">PROJECT 06</span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="card-visual fusion-visual">
+              <div class="card-illustration" aria-hidden="true">
+                <div class="fusion-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-category">车路协同 · Web 平台</div>
+              <h3>多源数据融合分析</h3>
+              <p>汇聚车路感知数据，提供态势总览、融合分析、数据监控和设备管理能力。</p>
+              <div class="tags" aria-label="项目主题">
+                <span>数据融合</span><span>感知监控</span><span>设备管理</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="project-card compact" href="/cv2x-validation/" aria-label="查看 C-V2X 测试验证介绍">
+            <div class="card-head">
+              <span class="card-index">PROJECT 07</span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="card-visual validation-visual">
+              <div class="card-illustration" aria-hidden="true"></div>
+            </div>
+            <div class="card-body">
+              <div class="card-category">V2X · 测试验证</div>
+              <h3>C-V2X 规模化测试</h3>
+              <p>围绕测试条件与 LTE-V2X 协议一致性，梳理规模化测试验证流程和复盘方法。</p>
+              <div class="tags" aria-label="项目主题">
+                <span>LTE-V2X</span><span>协议一致性</span><span>测试验证</span>
               </div>
             </div>
           </a>

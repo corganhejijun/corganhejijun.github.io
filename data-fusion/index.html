@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f4ee">
+  <meta name="description" content="车路协同多源数据融合分析平台：在 Web 端汇聚感知数据，提供态势总览、融合分析与设备管理。">
+  <title>车路协同多源数据融合分析平台</title>
+  <link rel="stylesheet" href="/project.css">
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="/" aria-label="返回 Corgan 主页"><span class="brand-mark">DF</span>多源数据融合</a>
+    <a class="back" href="/">← 返回主页</a>
+  </header>
+  <main>
+    <section class="wrap hero" aria-labelledby="title">
+      <div>
+        <div class="eyebrow">CONNECTED MOBILITY · WEB PLATFORM</div>
+        <h1 id="title">把分散的感知数据，放进一张全景视图。</h1>
+        <p class="hero-copy">面向车路协同业务的数据融合分析 Web 平台，支持查看全局态势、融合分析结果、感知数据监控和设备信息。通过统一的业务入口帮助运营人员了解数据状态与设备运行情况。本介绍已匿名化项目与客户信息。</p>
+        <div class="hero-actions">
+          <a class="button" href="#capabilities">查看平台能力 <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="#stack">了解技术构成</a>
+        </div>
+      </div>
+      <div class="visual" role="img" aria-label="数据总览分析界面示意图，图表为装饰性示意">
+        <div class="dashboard" aria-hidden="true">
+          <div class="dashboard-head"><span>DATA OVERVIEW</span><span>LIVE / ANALYSIS</span></div>
+          <div class="dashboard-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="visual-label"><span>FUSION ANALYTICS</span><span>OVERVIEW · MONITOR · MANAGE</span></div>
+      </div>
+    </section>
+
+    <section class="wrap facts" aria-label="平台概览">
+      <div class="fact"><div class="fact-label">TYPE</div><div class="fact-value">Web 数据平台</div></div>
+      <div class="fact"><div class="fact-label">DOMAIN</div><div class="fact-value">车路协同</div></div>
+      <div class="fact"><div class="fact-label">CAPABILITY</div><div class="fact-value">融合分析与监控</div></div>
+      <div class="fact"><div class="fact-label">OPERATIONS</div><div class="fact-value">设备与用户管理</div></div>
+    </section>
+
+    <section class="wrap section" id="capabilities">
+      <div class="section-head">
+        <div><div class="kicker">01 / PLATFORM MODULES</div><h2>总览、分析与运维同屏协作。</h2></div>
+        <p class="section-intro">以平台手册中描述的主要功能为依据，概括多源数据平台的用户工作流；图表为原创的界面示意，不含真实业务数据。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature"><div class="feature-index">01 — OVERVIEW</div><h3>主视图与态势总览</h3><p>通过地图和汇总视图掌握平台运行信息，便于快速了解当前感知数据的整体状态。</p></article>
+        <article class="feature"><div class="feature-index">02 — ANALYSIS</div><h3>多源数据融合分析</h3><p>围绕不同来源的车路协同数据组织融合分析，支持从总览进一步查看相关感知信息。</p></article>
+        <article class="feature"><div class="feature-index">03 — OPERATIONS</div><h3>监控与设备管理</h3><p>提供感知数据监控和设备管理入口，配合用户管理支撑日常平台维护。</p></article>
+      </div>
+    </section>
+
+    <section class="workflow" id="stack">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">02 / PLATFORM FOUNDATION</div><h2>从服务部署到业务使用。</h2></div>
+          <p class="section-intro">部署文档涵盖 Web 服务及基础数据组件，功能模块通过统一平台入口提供给用户。</p>
+        </div>
+        <div class="flow-grid">
+          <article class="flow-step"><span>FOUNDATION 01</span><h3>平台服务</h3><p>Java 服务与 Web 入口构成平台基础。</p></article>
+          <article class="flow-step"><span>FOUNDATION 02</span><h3>数据与缓存</h3><p>关系型数据存储与缓存组件支撑业务。</p></article>
+          <article class="flow-step"><span>FOUNDATION 03</span><h3>消息处理</h3><p>借助消息队列承接异步业务处理。</p></article>
+          <article class="flow-step"><span>FOUNDATION 04</span><h3>业务运维</h3><p>从监控、设备与用户管理进入维护流程。</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>车路协同多源数据融合分析平台</span><a href="/">返回 Corgan 主页</a></footer>
+</body>
+</html>
